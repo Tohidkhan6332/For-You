@@ -27,6 +27,7 @@
             width: 350px;
             transition: transform 0.3s;
             z-index: 10;
+            position: relative;
         }
 
         .card:hover {
@@ -101,17 +102,53 @@
             font-weight: 600;
             opacity: 0.8;
             pointer-events: none;
+            z-index: 20;
         }
         
         canvas {
             display: block; 
         }
+        
+        /* Floating GIFs styling */
+        .floating-gif {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Success GIF styling */
+        .success-gif {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* GIF container */
+        .gif-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
     </style>
 </head>
 <body>
 
+    <div class="gif-container" id="gifContainer"></div>
+    
     <div class="card">
-        <img id="mainImg" src="https://media1.tenor.com/m/mHI_cK8CjR8AAAAC/cat-love.gif" alt="Cute Cat">
+        <img id="mainImg" src="https://files.catbox.moe/nm9pgm.jpg" alt="Cute Cat">
         <h1 id="question">Do you love me? 🙈</h1>
         
         <div class="btn-group">
@@ -129,9 +166,61 @@
         const noBtn = document.getElementById('noBtn');
         const question = document.getElementById('question');
         const mainImg = document.getElementById('mainImg');
+        const gifContainer = document.getElementById('gifContainer');
         
         // Initialize the confetti instance
         const jsConfetti = new JSConfetti();
+        
+        // GIF URLs
+        const gifUrls = [
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3F0bGJkdzg0MXhlc29lY3U3YnU4YmwwcGN3cW1jMjMxcHh4d21pcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nNfRs2Unc5VxI3VnQB/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcm10N3F4Yms3aGY3aTk3eXRydXpkZ3Jxd3R0bDVuMGk4YzF3OTcxcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/f9EmXxglhdhAj1bo28/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzZza25iNXhzZHkxYjlieHR0OW5hMDVyOWljZDE4NHFsamtrMXV6NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif",
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnFjdTl1NnkxYXF0b2c2OTJzOHQxbGE4N3lqODNmYjJnYWNzM28wNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Lv2VhwHrt6ljhvZ6LF/giphy.gif",
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWJhZmt3dzBjN2l2OGJ1ZHNrbTlwaXJkZnQ0amNzdWxtOG93cWY1aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iVddRfGnwPd4TnZFpo/giphy.gif"
+        ];
+        
+        // Create floating GIFs in the background
+        function createFloatingGifs() {
+            // Clear existing GIFs
+            gifContainer.innerHTML = '';
+            
+            // Create 8 floating GIFs with random positions and movements
+            for (let i = 0; i < 8; i++) {
+                const gif = document.createElement('img');
+                const randomGifUrl = gifUrls[Math.floor(Math.random() * gifUrls.length)];
+                gif.src = randomGifUrl;
+                gif.classList.add('floating-gif');
+                
+                // Random position
+                const randomX = Math.random() * 100;
+                const randomY = Math.random() * 100;
+                
+                // Random size
+                const randomSize = 50 + Math.random() * 60;
+                
+                // Random animation duration
+                const randomDuration = 15 + Math.random() * 25;
+                
+                // Random animation delay
+                const randomDelay = Math.random() * 5;
+                
+                gif.style.width = `${randomSize}px`;
+                gif.style.height = `${randomSize}px`;
+                gif.style.left = `${randomX}%`;
+                gif.style.top = `${randomY}%`;
+                gif.style.animation = `float ${randomDuration}s ease-in-out ${randomDelay}s infinite`;
+                gif.style.opacity = 0.4 + Math.random() * 0.3;
+                
+                gifContainer.appendChild(gif);
+            }
+        }
+        
+        // Initialize floating GIFs
+        createFloatingGifs();
+        
+        // Change GIFs every 20 seconds for variety
+        setInterval(createFloatingGifs, 20000);
 
         const texts = [
             "Soch lo acche se! 🙄",
@@ -171,11 +260,50 @@
 
         yesBtn.addEventListener('click', () => {
             // 1. Change visual state
-            mainImg.src = "https://media1.tenor.com/m/KhwL0y6qN5IAAAAC/milk-and-mocha-hug.gif";
+            mainImg.src = "https://files.catbox.moe/sh31gz.jpg";
             question.innerText = "Yay! I knew it! Love you! 💖";
             document.querySelector('.btn-group').style.display = 'none';
+            
+            // 2. Display a success GIF
+            const successGif = document.createElement('img');
+            successGif.src = gifUrls[Math.floor(Math.random() * gifUrls.length)];
+            successGif.classList.add('success-gif');
+            successGif.style.animation = 'float 4s ease-in-out infinite';
+            
+            // Insert the success GIF after the question
+            question.insertAdjacentElement('afterend', successGif);
+            
+            // 3. Clear floating GIFs and create celebration GIFs
+            gifContainer.innerHTML = '';
+            for (let i = 0; i < 15; i++) {
+                const celebrationGif = document.createElement('img');
+                const randomGifUrl = gifUrls[Math.floor(Math.random() * gifUrls.length)];
+                celebrationGif.src = randomGifUrl;
+                celebrationGif.classList.add('floating-gif');
+                
+                // Random position
+                const randomX = Math.random() * 100;
+                const randomY = Math.random() * 100;
+                
+                // Random size for celebration
+                const randomSize = 60 + Math.random() * 100;
+                
+                // Random animation
+                const randomDuration = 8 + Math.random() * 12;
+                const randomDelay = Math.random() * 3;
+                
+                celebrationGif.style.width = `${randomSize}px`;
+                celebrationGif.style.height = `${randomSize}px`;
+                celebrationGif.style.left = `${randomX}%`;
+                celebrationGif.style.top = `${randomY}%`;
+                celebrationGif.style.animation = `float ${randomDuration}s ease-in-out ${randomDelay}s infinite`;
+                celebrationGif.style.opacity = 0.7 + Math.random() * 0.3;
+                celebrationGif.style.zIndex = '5';
+                
+                gifContainer.appendChild(celebrationGif);
+            }
 
-            // 2. Blast Emojis (The Fix)
+            // 4. Blast Emojis (The Fix)
             jsConfetti.addConfetti({
                 emojis: ['❤️', '💕', '😻', '🌹', '🥰', '💝'],
                 emojiSize: 50,
@@ -190,6 +318,14 @@
                     confettiNumber: 50,
                 });
             }, 500);
+            
+            // Blast again after 2 seconds
+            setTimeout(() => {
+                jsConfetti.addConfetti({
+                    confettiColors: ['#ff4d6d', '#ff8fa3', '#ffccd5'],
+                    confettiNumber: 80,
+                });
+            }, 2000);
         });
     </script>
 </body>
