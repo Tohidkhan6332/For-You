@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 350px;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            min-height: 3.5rem;
+        }
+
+        .btn-group {
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            margin-right: 10px;
+        }
+
+        #yesBtn:hover {
+            background-color: #d63353;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #ff4d6d;
+            font-weight: 600;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        canvas {
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img id="mainImg" src="https://media1.tenor.com/m/mHI_cK8CjR8AAAAC/cat-love.gif" alt="Cute Cat">
+        <h1 id="question">Do you love me? 🙈</h1>
+        
+        <div class="btn-group">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="footer">Made by Mr Tohid</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const mainImg = document.getElementById('mainImg');
+        
+        // Initialize the confetti instance
+        const jsConfetti = new JSConfetti();
+
+        const texts = [
+            "Soch lo acche se! 🙄",
+            "Ek aur baar Soch lo! 🥺",
+            "Man jao na! Kitna bhav khaogi 😭",
+            "Dil tod diya tumne 💔",
+            "Last chance! Yes bolo! 😡"
+        ];
+        let textIndex = 0;
+
+        function moveButton() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * (w - btnWidth - 40)) + 20;
+            const randomY = Math.floor(Math.random() * (h - btnHeight - 40)) + 20;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            noBtn.style.zIndex = '100';
+
+            if (textIndex < texts.length) {
+                question.innerText = texts[textIndex];
+                textIndex++;
+            }
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // 1. Change visual state
+            mainImg.src = "https://media1.tenor.com/m/KhwL0y6qN5IAAAAC/milk-and-mocha-hug.gif";
+            question.innerText = "Yay! I knew it! Love you! 💖";
+            document.querySelector('.btn-group').style.display = 'none';
+
+            // 2. Blast Emojis (The Fix)
+            jsConfetti.addConfetti({
+                emojis: ['❤️', '💕', '😻', '🌹', '🥰', '💝'],
+                emojiSize: 50,
+                confettiNumber: 100,
+            });
+            
+            // Optional: Blast again after a small delay for dramatic effect
+            setTimeout(() => {
+                jsConfetti.addConfetti({
+                    emojis: ['❤️', '💖', '💞'],
+                    emojiSize: 80,
+                    confettiNumber: 50,
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
